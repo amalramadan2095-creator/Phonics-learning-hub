@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موقع النمط الصوتي -ink</title>
+<style>
+:root{--ink:#253247;--muted:#5b6677;--line:#d8dee8;--paper:#fff;--soft:#f4f6f9;--accent:#355a7a}
+*{box-sizing:border-box} body{margin:0;background:#f2f4f7;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:#fff;border-bottom:1px solid var(--line);padding:22px 16px;text-align:center}
+header h1{margin:0 0 5px;font-size:26px} header p{margin:0;color:var(--muted)}
+.wrap{max-width:920px;margin:22px auto;padding:0 14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #1b2a3a0a}
+h2{font-size:19px;margin:0 0 12px} .hint{color:var(--muted);font-size:14px;margin-top:-4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.wordcard{border:1px solid var(--line);border-radius:13px;padding:14px;text-align:center;background:#fff}
+.pic{font-size:42px;line-height:1.4} .word{font-size:25px;font-weight:bold;direction:ltr;display:block;letter-spacing:1px}
+button{border:1px solid #aeb9c7;background:#fff;color:var(--ink);padding:9px 13px;border-radius:10px;font-size:15px;cursor:pointer;margin:4px}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button:focus,input:focus{outline:3px solid #b7cee2;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input{font-size:18px;padding:10px;border:1px solid #aeb9c7;border-radius:9px;max-width:100%;direction:ltr}
+.ltr{direction:ltr;unicode-bidi:embed;font-weight:bold}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.chip{background:var(--soft);border:1px solid var(--line);padding:8px 13px;border-radius:10px;direction:ltr;font-size:20px}
+.feedback{min-height:28px;font-weight:bold;color:var(--accent);margin-top:8px}
+.matchgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.matchitem{border:1px solid var(--line);padding:12px;border-radius:12px;text-align:center;background:#fff}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:520px){header h1{font-size:21px} .panel{padding:14px}}
+</style></head>
+<body>
+<header><h1>موقع النمط الصوتي -ink</h1><p>هيا نتعلّم ونقرأ ونلعب!</p></header>
+<main class="wrap">
+<section class="panel"><h2>هدفنا اليوم</h2><p>استمعي إلى الكلمات، ولاحظي كيف يتكرر النمط الصوتي نفسه في نهايتها.</p>
+<p>النمط الذي سنتدرّب عليه: <span class="ltr">-ink</span></p></section>
+
+<section class="panel"><h2>١. استمعي وتعرّفي إلى الكلمات</h2>
+<p class="hint">اضغطي زر الاستماع، ثم كرّري الكلمة بصوت واضح.</p>
+<div class="cards" id="wordCards"></div></section>
+
+<section class="panel"><h2>٢. اكتشفي الجزء المشترك</h2>
+<p>انظري إلى الكلمات ولاحظي الجزء الذي يتكرر في نهايتها.</p>
+<div class="chips" id="parts"></div>
+<p class="hint">في هذا النشاط نلاحظ بداية الكلمة والنمط المشترك: <span class="ltr">Onset + Rime</span>.</p>
+<div id="splitCards" class="cards"></div></section>
+
+<section class="panel"><h2>٣. ادمجي الأصوات واقرئي</h2>
+<p class="hint">ابدئي بالجزء الأول، ثم أضيفي النمط الصوتي لقراءة الكلمة كاملة.</p>
+<div id="blendCards" class="cards"></div></section>
+
+<section class="panel"><h2>٤. طابقي الكلمة مع الصورة</h2>
+<p class="hint">اختاري الكلمة المناسبة للصورة.</p>
+<div id="matchArea" class="matchgrid"></div>
+<div class="feedback" id="matchFeedback" aria-live="polite"></div></section>
+
+<section class="panel"><h2>٥. رتّبي الحروف</h2>
+<p class="hint">شاهدي الصورة، ثم اكتبي الكلمة الصحيحة.</p>
+<div class="row"><span id="spellPic" class="pic"></span><input id="spellInput" aria-label="اكتبي الكلمة" placeholder="اكتبي الكلمة هنا"><button class="primary" onclick="checkSpelling()">تحقّقي</button><button onclick="newSpelling()">كلمة أخرى</button></div>
+<div class="feedback" id="spellFeedback" aria-live="polite"></div></section>
+
+<section class="panel"><h2>٦. الاختبار الأسبوعي القصير</h2>
+<p class="hint">اختاري الكلمة التي تسمعينها.</p>
+<div class="row"><button class="primary" onclick="playQuiz()">استمعي إلى الكلمة</button></div>
+<div id="quizChoices" class="row"></div>
+<div class="feedback" id="quizFeedback" aria-live="polite"></div>
+<p id="score" class="hint"></p></section>
+</main>
+<footer>مادة تعليمية تفاعلية مُعدّة للاستخدام ضمن التدخل التعليمي في مهارات الصوتيات.</footer>
+<script>
+const words = [{"word": "sink", "emoji": "🚰", "meaning": "مغسلة"}, {"word": "pink", "emoji": "🩷", "meaning": "وردي"}, {"word": "drink", "emoji": "🥤", "meaning": "شراب"}];
+const pattern = "ink";
+let currentSpell=0, quizIndex=0, score=0, answered=false;
+function speak(text) {
+ if ('speechSynthesis' in window) {
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.78; speechSynthesis.speak(u);
+ } else alert('ميزة النطق غير مدعومة في هذا المتصفح.');
+}
+function render() {
+ document.getElementById('wordCards').innerHTML=words.map(x=>`<div class="wordcard"><div class="pic">${x.emoji}</div><span class="word">${x.word}</span><div>${x.meaning}</div><button onclick="speak('${x.word}')">🔊 استمعي</button></div>`).join('');
+ document.getElementById('parts').innerHTML=words.map(x=>`<span class="chip">${x.word.slice(0,-pattern.length)} + <b>${pattern}</b></span>`).join('');
+ document.getElementById('splitCards').innerHTML=words.map(x=>`<div class="wordcard"><span class="word">${x.word.slice(0,-pattern.length)}<span style="color:#355a7a">${pattern}</span></span><p class="hint">بداية الكلمة + النمط المشترك</p></div>`).join('');
+ document.getElementById('blendCards').innerHTML=words.map(x=>`<div class="wordcard"><div class="chips"><span class="chip">${x.word.slice(0,-pattern.length)}</span><span class="chip">${pattern}</span></div><button class="primary" onclick="speak('${x.word}')">ادمجي واقرئي 🔊</button></div>`).join('');
+ document.getElementById('matchArea').innerHTML=[...words].sort(()=>Math.random()-.5).map((x,i)=>`<div class="matchitem"><div class="pic">${x.emoji}</div><select aria-label="اختاري الكلمة" id="match${i}"><option value="">اختاري الكلمة</option>${words.map(y=>`<option value="${y.word}">${y.word}</option>`).join('')}</select><div class="hint">${x.meaning}</div><button onclick="checkMatch(${i},'${x.word}')">تحقّقي</button></div>`).join('');
+ document.getElementById('quizChoices').innerHTML='';
+}
+function checkMatch(i,answer) {
+ const v=document.getElementById('match'+i).value;
+ document.getElementById('matchFeedback').textContent=v===answer?'أحسنتِ! اختيار صحيح.':'حاولي مرة أخرى، وتأملي الصورة.';
+}
+function newSpelling() {
+ currentSpell=(currentSpell+1)%words.length;
+ document.getElementById('spellPic').textContent=words[currentSpell].emoji;
+ document.getElementById('spellInput').value='';
+ document.getElementById('spellFeedback').textContent='';
+}
+function checkSpelling() {
+ const val=document.getElementById('spellInput').value.trim().toLowerCase();
+ document.getElementById('spellFeedback').textContent=val===words[currentSpell].word?'رائع! كتبتِ الكلمة بصورة صحيحة.':'راجعي الصورة واستمعي إلى الكلمة، ثم حاولي مجدداً.';
+}
+function playQuiz() {
+ answered=false; quizIndex=Math.floor(Math.random()*words.length); speak(words[quizIndex].word);
+ document.getElementById('quizChoices').innerHTML=[...words].sort(()=>Math.random()-.5).map(x=>`<button onclick="answerQuiz('${x.word}')">${x.word}</button>`).join('');
+ document.getElementById('quizFeedback').textContent='';
+}
+function answerQuiz(v) {
+ if(answered)return; answered=true;
+ if(v===words[quizIndex].word){score++;document.getElementById('quizFeedback').textContent='إجابة صحيحة، أحسنتِ!';}
+ else document.getElementById('quizFeedback').textContent='ليست هذه الكلمة. استمعي مرة أخرى وحاولي تمييز النمط.';
+ document.getElementById('score').textContent='عدد الإجابات الصحيحة في هذه الجولة: '+score;
+}
+render(); newSpelling();
+</script></body></html>
